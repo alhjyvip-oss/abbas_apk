@@ -40,8 +40,10 @@ jobs:
           sed -i 's|distributionUrl=.*|distributionUrl=https\\://services.gradle.org/distributions/gradle-8.9-bin.zip|' gradle/wrapper/gradle-wrapper.properties
           chmod +x ./gradlew
           ./gradlew assembleDebug --no-daemon --console=plain > build.log 2>&1 || {
-            echo "=== سبب فشل الموارد ==="
-            grep -B 20 -A 5 "processDebugResources FAILED" build.log || tail -n 30 build.log
+            echo "=== تفصيل خطأ processDebugResources ==="
+            grep -E -i -C 8 "resource linking failed|AAPT:|error:|res/|values/|layout/|manifest" build.log || true
+            echo "=== آخر 45 سطراً ==="
+            tail -n 45 build.log
             exit 1
           }
 
