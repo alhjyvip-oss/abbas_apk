@@ -38,7 +38,15 @@ jobs:
         run: |
           export ANDROID_HOME=${ANDROID_HOME:-$HOME/Android/Sdk}
           chmod +x ./gradlew
-          ./gradlew assembleDebug --no-daemon --warning-mode none
+          ./gradlew assembleDebug --no-daemon --stacktrace > build.log 2>&1 || {
+            echo "=== سبب الخطأ الحقيقي ==="
+            grep -E -B 3 -A 8 "Cannot mutate|should not be modified|Execution failed for task" build.log || true
+            echo "=== محتوى build.gradle و app/build.gradle ==="
+            cat build.gradle 2>/dev/null || true
+            echo "---"
+            cat app/build.gradle 2>/dev/null || true
+            exit 1
+          }
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
