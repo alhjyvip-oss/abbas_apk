@@ -38,9 +38,9 @@ jobs:
         run: |
           export ANDROID_HOME=${ANDROID_HOME:-$HOME/Android/Sdk}
           chmod +x ./gradlew
-          ./gradlew assembleDebug --no-daemon --console=plain > build.log 2>&1 || {
-            echo "=== سبب الخطأ ==="
-            grep -E -i -C 5 "resource linking failed|AAPT:|error:|Cannot mutate|FAILURE:|What went wrong:" build.log | head -n 40
+          ./gradlew assembleDebug --no-daemon --stacktrace --console=plain > build.log 2>&1 || {
+            echo "=== بداية التتبع ==="
+            grep -n -A 45 "Cannot mutate the dependencies of configuration" build.log || tail -n 50 build.log
             exit 1
           }
 
