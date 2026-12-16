@@ -19,6 +19,17 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Inspect Project Gradle Files
+        run: |
+          ls -la
+          ls -la app || true
+          for f in settings.gradle settings.gradle.kts build.gradle build.gradle.kts app/build.gradle app/build.gradle.kts gradle.properties; do
+            if [ -f "$f" ]; then
+              echo "================ $f ================"
+              cat "$f"
+            fi
+          done
+
       - name: Prepare Android SDK
         run: |
           export ANDROID_HOME=${ANDROID_HOME:-$HOME/Android/Sdk}
@@ -38,15 +49,7 @@ jobs:
         run: |
           export ANDROID_HOME=${ANDROID_HOME:-$HOME/Android/Sdk}
           chmod +x ./gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace > build.log 2>&1 || {
-            echo "=== سبب الخطأ الحقيقي ==="
-            grep -E -B 3 -A 8 "Cannot mutate|should not be modified|Execution failed for task" build.log || true
-            echo "=== محتوى build.gradle و app/build.gradle ==="
-            cat build.gradle 2>/dev/null || true
-            echo "---"
-            cat app/build.gradle 2>/dev/null || true
-            exit 1
-          }
+          ./gradlew assembleDebug --no-daemon --warning-mode none
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
