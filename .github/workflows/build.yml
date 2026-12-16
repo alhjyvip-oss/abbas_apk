@@ -40,8 +40,8 @@ jobs:
           sed -i 's|distributionUrl=.*|distributionUrl=https\\://services.gradle.org/distributions/gradle-8.9-bin.zip|' gradle/wrapper/gradle-wrapper.properties
           chmod +x ./gradlew
           ./gradlew assembleDebug --no-daemon --console=plain > build.log 2>&1 || {
-            echo "=== خلاصة الفشل الحقيقية ==="
-            grep -E "^> Task |^e: |error:|Caused by:|What went wrong:" build.log | head -n 30 || true
+            echo "=== سبب فشل الموارد ==="
+            grep -B 20 -A 5 "processDebugResources FAILED" build.log || tail -n 30 build.log
             exit 1
           }
 
