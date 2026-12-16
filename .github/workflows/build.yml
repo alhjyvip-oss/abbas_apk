@@ -40,9 +40,8 @@ jobs:
           sed -i 's|distributionUrl=.*|distributionUrl=https\\://services.gradle.org/distributions/gradle-8.9-bin.zip|' gradle/wrapper/gradle-wrapper.properties
           chmod +x ./gradlew
           ./gradlew assembleDebug --no-daemon > build.log 2>&1 || {
-            cat build.log
-            echo "=== السبب الرئيسي للفشل ==="
-            grep -E -A 12 "FAILURE:|What went wrong:|Execution failed for task" build.log || true
+            echo "=== آخر الأسطر قبل الفشل ==="
+            tail -n 35 build.log
             exit 1
           }
 
