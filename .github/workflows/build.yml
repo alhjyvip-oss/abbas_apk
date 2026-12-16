@@ -13,6 +13,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: List Files
+      - name: Print Gradle Files
         run: |
-          find . -maxdepth 3 -not -path '*/.*' | sort
+          echo "=== settings.gradle.kts ==="
+          cat settings.gradle.kts
+          echo "=== app/build.gradle.kts ==="
+          cat app/build.gradle.kts
+          echo "=== gradle-wrapper.properties ==="
+          cat gradle/wrapper/gradle-wrapper.properties
